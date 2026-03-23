@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safari Security Agency | Operations Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand brand-sidebar" href="index.html">
+        <span class="brand-mark">S</span>
+        <span>
+          <strong>Safari Security</strong>
+          <small>Operations Portal</small>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <button class="nav-link active" data-tab="overview">Overview</button>
+        <button class="nav-link" data-tab="guards">Guard Management</button>
+        <button class="nav-link" data-tab="dispatch">Dispatching</button>
+        <button class="nav-link" data-tab="dtr">Onsite DTR</button>
+        <button class="nav-link" data-tab="clients">Client Portal</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <p class="eyebrow">Today's status</p>
+        <strong>Stable Operations</strong>
+        <span>2 posts need reliever review before evening shift.</span>
+      </div>
+    </aside>
+
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Agency Control Panel</p>
+          <h1>Security Operations Command Center</h1>
+        </div>
+        <div class="header-actions">
+          <a class="button ghost" href="index.html">Back To Site</a>
+        </div>
+      </header>
+
+      <section class="tab-panel active" id="overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="content-grid two-up">
+          <article class="glass-card">
+            <div class="card-head">
+              <h2>Coverage Watch</h2>
+              <span class="pill warm">Priority</span>
+            </div>
+            <div id="coverageList" class="stack-list"></div>
+          </article>
+          <article class="glass-card">
+            <div class="card-head">
+              <h2>Client Updates</h2>
+              <span class="pill cool">Portal</span>
+            </div>
+            <div id="clientFeed" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="guards">
+        <div class="section-bar">
+          <div>
+            <p class="eyebrow">Roster</p>
+            <h2>Security Guard Management</h2>
+          </div>
+          <div class="inline-field">
+            <label for="guardFilter">Filter status</label>
+            <select id="guardFilter">
+              <option value="all">All guards</option>
+              <option value="On Duty">On Duty</option>
+              <option value="Off Duty">Off Duty</option>
+              <option value="Reliever">Reliever</option>
+            </select>
+          </div>
+        </div>
+        <div class="glass-card table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Guard</th>
+                <th>License</th>
+                <th>Assigned Post</th>
+                <th>Status</th>
+                <th>Shift</th>
+              </tr>
+            </thead>
+            <tbody id="guardTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="dispatch">
+        <div class="content-grid two-up">
+          <article class="glass-card">
+            <div class="section-bar compact">
+              <div>
+                <p class="eyebrow">Live Board</p>
+                <h2>Security Dispatching</h2>
+              </div>
+            </div>
+            <div id="dispatchBoard" class="stack-list"></div>
+          </article>
+          <article class="glass-card">
+            <div class="section-bar compact">
+              <div>
+                <p class="eyebrow">New Dispatch</p>
+                <h2>Create Callout</h2>
+              </div>
+            </div>
+            <form id="dispatchForm" class="form-grid">
+              <label>
+                Site
+                <input type="text" name="site" placeholder="South Tower Lobby" required>
+              </label>
+              <label>
+                Concern
+                <input type="text" name="issue" placeholder="Late reliever / alarm check" required>
+              </label>
+              <label>
+                Priority
+                <select name="priority">
+                  <option>High</option>
+                  <option selected>Medium</option>
+                  <option>Low</option>
+                </select>
+              </label>
+              <label>
+                Assigned Unit
+                <input type="text" name="unit" placeholder="Mobile Team Bravo" required>
+              </label>
+              <button type="submit" class="button primary wide">Add Dispatch</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="dtr">
+        <div class="content-grid two-up">
+          <article class="glass-card">
+            <div class="section-bar compact">
+              <div>
+                <p class="eyebrow">Attendance</p>
+                <h2>Onsite DTR</h2>
+              </div>
+            </div>
+            <form id="dtrForm" class="form-grid">
+              <label>
+                Guard Name
+                <input type="text" name="guard" placeholder="Juan Dela Cruz" required>
+              </label>
+              <label>
+                Site
+                <input type="text" name="site" placeholder="North Gate" required>
+              </label>
+              <label>
+                Action
+                <select name="action">
+                  <option>Time In</option>
+                  <option>Time Out</option>
+                </select>
+              </label>
+              <label>
+                Verified By
+                <input type="text" name="verifiedBy" placeholder="Supervisor Ramos" required>
+              </label>
+              <button type="submit" class="button primary wide">Record DTR Entry</button>
+            </form>
+          </article>
+          <article class="glass-card">
+            <div class="section-bar compact">
+              <div>
+                <p class="eyebrow">Today's log</p>
+                <h2>DTR Records</h2>
+              </div>
+            </div>
+            <div id="dtrList" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="clients">
+        <div class="content-grid two-up">
+          <article class="glass-card">
+            <div class="section-bar compact">
+              <div>
+                <p class="eyebrow">Workspace</p>
+                <h2>Client Portal</h2>
+              </div>
+            </div>
+            <div id="clientPortalCards" class="stack-list"></div>
+          </article>
+          <article class="glass-card">
+            <div class="section-bar compact">
+              <div>
+                <p class="eyebrow">Request desk</p>
+                <h2>Submit Client Request</h2>
+              </div>
+            </div>
+            <form id="clientRequestForm" class="form-grid">
+              <label>
+                Client Name
+                <input type="text" name="client" placeholder="Safari Retail Group" required>
+              </label>
+              <label>
+                Request Type
+                <select name="type">
+                  <option>Incident Report</option>
+                  <option>Additional Guard</option>
+                  <option>Billing Concern</option>
+                  <option>Shift Adjustment</option>
+                </select>
+              </label>
+              <label class="full-span">
+                Details
+                <textarea name="details" rows="4" placeholder="Describe the request..." required></textarea>
+              </label>
+              <button type="submit" class="button primary wide">Send Request</button>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
+
